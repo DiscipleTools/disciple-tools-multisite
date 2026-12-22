@@ -85,7 +85,7 @@ class DT_Multisite_Tab_Network_Dashboard
     public function sites_with_network_dashboard() {
 
         // process post
-        $enabled_sites = get_site_option( 'dt_dashboard_approved_sites' );
+        $enabled_sites = get_site_option( 'dt_dashboard_approved_sites', [] );
         if ( isset( $_POST['dashboards_approved_nonce'] )
             && wp_verify_nonce( sanitize_key( wp_unslash( $_POST['dashboards_approved_nonce'] ) ), 'dashboards_approved_' . get_current_user_id() ) ) {
 

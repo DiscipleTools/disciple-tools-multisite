@@ -74,7 +74,7 @@ class DT_Movement_Maps_Tab_Network_Dashboard
         $active_dashboard_sites = $dash_tab->get_dashboard_activated_sites();
 
         // process post
-        $enabled_sites = get_site_option( 'movement_map_approved_sites' );
+        $enabled_sites = get_site_option( 'movement_map_approved_sites', [] );
         if ( isset( $_POST['movement_map_approved_nonce'] )
             && wp_verify_nonce( sanitize_key( wp_unslash( $_POST['movement_map_approved_nonce'] ) ), 'movement_map_approved_' . get_current_user_id() ) ) {
 
@@ -109,7 +109,9 @@ class DT_Movement_Maps_Tab_Network_Dashboard
             echo 'No sites found to have activated movement maps plugin';
             return;
         }
-        dt_write_log( $active_sites );
+        if ( function_exists( 'dt_write_log' ) ) {
+            dt_write_log( $active_sites );
+        }
         // get enabled sites
         if ( empty( $active_dashboard_sites ) ) {
             echo 'No sites found to have network dashboard plugin';

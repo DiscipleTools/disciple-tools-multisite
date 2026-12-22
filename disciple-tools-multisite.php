@@ -7,6 +7,7 @@
  * Author URI: https://github.com/DiscipleTools
  * GitHub Plugin URI: https://github.com/DiscipleTools/disciple-tools-multisite
  * Requires at least: 4.7.0
+ * Requires PHP: 8.2
  * (Requires 4.7+ because of the integration of the REST API at 4.7 and the security requirements of this milestone version.)
  * Tested up to: 5.6
  *
@@ -280,8 +281,10 @@ add_action( 'plugins_loaded', function (){
     //catch plugin update errors and save url that fail
     add_action('puc_api_error', function ( $result = null, $url = null, $slug = null ){
         if ( empty( $result ) || empty( $url ) || empty( $slug ) ){
-            dt_write_log( 'puc_api_error: missing params' );
-            dt_write_log( $result );
+            if ( function_exists( 'dt_write_log' ) ){
+                dt_write_log( 'puc_api_error: missing params' );
+                dt_write_log( $result );
+            }
             return;
         }
         $dont_update = get_option( 'dt_multisite_dont_update_list', [] );
